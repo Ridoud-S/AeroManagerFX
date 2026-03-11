@@ -4,10 +4,12 @@ target/
 !**/src/test/**/target/
 
 ### IntelliJ IDEA ###
+.idea/
 .idea/modules.xml
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/libraries/
+.idea/copilot*
 *.iws
 *.iml
 *.ipr
@@ -34,5 +36,25 @@ build/
 ### VS Code ###
 .vscode/
 
-### Mac OS ###
+### OS files ###
 .DS_Store
+Thumbs.db
+
+### Logs ###
+*.log
+
+### Compiled Java ###
+*.class
+
+### Local configs ###
+.env
+
+### JPA configs ###
+src/main/resources/META-INF/persistence.xml
+
+### Maven ###
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties

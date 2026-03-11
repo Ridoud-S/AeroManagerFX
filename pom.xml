@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
@@ -6,9 +7,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.svja.itc</groupId>
-    <artifactId>aeroops</artifactId>
+    <artifactId>aeromanager</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>AeroOps</name>
+    <name>AeroManager</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -28,7 +29,6 @@
             <artifactId>javafx-controls</artifactId>
             <version>${javafx.version}</version>
         </dependency>
-
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
@@ -49,6 +49,13 @@
             <version>12.3.1</version>
         </dependency>
 
+        <!-- Ikonli FontAwesome pack — necesario para fas-plane, fas-route, etc -->
+        <dependency>
+            <groupId>org.kordamp.ikonli</groupId>
+            <artifactId>ikonli-fontawesome5-pack</artifactId>
+            <version>12.3.1</version>
+        </dependency>
+
         <!-- JPA + Hibernate -->
         <dependency>
             <groupId>org.hibernate.orm</groupId>
@@ -56,24 +63,11 @@
             <version>${hibernate.version}</version>
         </dependency>
 
+        <!-- PostgreSQL -->
         <dependency>
-            <groupId>jakarta.persistence</groupId>
-            <artifactId>jakarta.persistence-api</artifactId>
-            <version>3.1.0</version>
-        </dependency>
-
-        <!-- Database (dev) -->
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-            <version>2.2.224</version>
-        </dependency>
-
-        <!-- MySQL (opcional producción) -->
-        <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>8.3.0</version>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.3</version>
         </dependency>
 
         <!-- Lombok -->
@@ -97,13 +91,13 @@
             <artifactId>slf4j-api</artifactId>
             <version>2.0.12</version>
         </dependency>
-
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
             <version>1.4.14</version>
         </dependency>
 
+        <!-- Jakarta Validation API only — sin implementación, usamos solo anotaciones -->
         <dependency>
             <groupId>jakarta.validation</groupId>
             <artifactId>jakarta.validation-api</artifactId>
@@ -130,25 +124,19 @@
                 <version>3.13.0</version>
                 <configuration>
                     <release>17</release>
-
                     <annotationProcessorPaths>
-
-                        <!-- Lombok -->
+                        <!-- Lombok PRIMERO, luego MapStruct — el orden importa -->
                         <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
                             <version>${lombok.version}</version>
                         </path>
-
-                        <!-- MapStruct -->
                         <path>
                             <groupId>org.mapstruct</groupId>
                             <artifactId>mapstruct-processor</artifactId>
                             <version>${mapstruct.version}</version>
                         </path>
-
                     </annotationProcessorPaths>
-
                 </configuration>
             </plugin>
 
@@ -157,18 +145,21 @@
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
-
                 <executions>
                     <execution>
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>
-                                com.svja.itc.aeroops/com.svja.itc.aeroops.AeroOpsApplication
-                            </mainClass>
+                            <!-- Sin module-info, el formato es solo el fully qualified class name -->
+                            <mainClass>com.svja.itc.aeromanager.AeroOpsApplication</mainClass>
+                            <options>
+                                <option>--add-opens</option>
+                                <option>java.base/java.lang=ALL-UNNAMED</option>
+                                <option>--add-opens</option>
+                                <option>java.base/java.util=ALL-UNNAMED</option>
+                            </options>
                         </configuration>
                     </execution>
                 </executions>
-
             </plugin>
 
         </plugins>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.svja.itc.aeromanager.presentation.MainController"
+            prefWidth="900" prefHeight="600">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="✈ AeroOps"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Airline Management System"/>
+        </HBox>
+    </top>
+
+    <!-- CENTER -->
+    <center>
+        <VBox alignment="CENTER" spacing="24">
+            <Label text="Welcome to AeroOps"/>
+            <Label text="Select a module to manage"/>
+
+            <HBox alignment="CENTER" spacing="24">
+                <Button fx:id="btnAircraft" text="Aircraft Management"
+                        onAction="#openAircraftView"
+                        prefWidth="220" prefHeight="60">
+                    <graphic><FontIcon iconLiteral="fas-plane" iconSize="18"/></graphic>
+                </Button>
+
+                <Button fx:id="btnFlight" text="Flight Management"
+                        onAction="#openFlightView"
+                        prefWidth="220" prefHeight="60">
+                    <graphic><FontIcon iconLiteral="fas-route" iconSize="18"/></graphic>
+                </Button>
+
+                <Button fx:id="btnAirport" text="Airport Management"
+                        onAction="#openAirportView"
+                        prefWidth="220" prefHeight="60">
+                    <graphic><FontIcon iconLiteral="fas-building" iconSize="18"/></graphic>
+                </Button>
+            </HBox>
+        </VBox>
+    </center>
+
+    <!-- BOTTOM -->
+    <bottom>
+        <VBox alignment="CENTER">
+            <Label text="AeroManager v1.0 — Examen primer parcial"/>
+            <Label text="Developed By Jaime Alejandro Serrano Vazquez"/>
+        </VBox>
+    </bottom>
+
+</BorderPane>

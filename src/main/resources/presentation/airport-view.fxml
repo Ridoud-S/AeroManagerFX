@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.svja.itc.aeromanager.modules.airport.presentation.AirportController"
+            prefWidth="800" prefHeight="600">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <FontIcon iconLiteral="fas-building" iconSize="18"/>
+            <Label text="Airport Management"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="16">
+            <VBox spacing="12" prefWidth="280">
+                <Label text="New Airport"/>
+                <Separator/>
+
+                <Label text="Name"/>
+                <TextField fx:id="tfName" promptText="e.g. El Prat"/>
+
+                <Label text="City"/>
+                <TextField fx:id="tfCity" promptText="e.g. Barcelona"/>
+
+                <Label text="Country"/>
+                <TextField fx:id="tfCountry" promptText="e.g. Spain"/>
+
+                <Label text="IATA Code (3 letters)"/>
+                <TextField fx:id="tfIata" promptText="e.g. BCN"/>
+
+                <Label text="ICAO Code (4 letters)"/>
+                <TextField fx:id="tfIcao" promptText="e.g. LEBL"/>
+
+                <HBox spacing="10">
+                    <Button text="Save" onAction="#handleSave" prefWidth="90" prefHeight="36">
+                        <graphic><FontIcon iconLiteral="fas-save" iconSize="14"/></graphic>
+                    </Button>
+                    <Button text="Update" onAction="#handleUpdate" prefWidth="90" prefHeight="36">
+                        <graphic><FontIcon iconLiteral="fas-edit" iconSize="14"/></graphic>
+                    </Button>
+                    <Button text="Clear" onAction="#handleClear" prefWidth="80" prefHeight="36">
+                        <graphic><FontIcon iconLiteral="fas-times" iconSize="14"/></graphic>
+                    </Button>
+                </HBox>
+
+                <Label fx:id="lblMessage" text="" wrapText="true"/>
+            </VBox>
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Airports"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Delete Selected" onAction="#handleDelete" prefHeight="32">
+                        <graphic><FontIcon iconLiteral="fas-trash" iconSize="13"/></graphic>
+                    </Button>
+                </HBox>
+
+                <TableView fx:id="airportTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colName" text="Name" prefWidth="150"/>
+                        <TableColumn fx:id="colCity" text="City" prefWidth="110"/>
+                        <TableColumn fx:id="colCountry" text="Country" prefWidth="110"/>
+                        <TableColumn fx:id="colIata" text="IATA" prefWidth="70"/>
+                        <TableColumn fx:id="colIcao" text="ICAO" prefWidth="70"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

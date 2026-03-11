@@ -10,10 +10,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table
+@Table(name = "aircraft")
 @Getter @Setter
 @NoArgsConstructor @AllArgsConstructor
 @Builder
+@Access(AccessType.FIELD)
 public class Aircraft {
 
     @Id
@@ -21,24 +22,31 @@ public class Aircraft {
     private Long id;
 
     @NotBlank
+    @Column(nullable = false)
     private String model;
 
     @NotBlank
+    @Column(nullable = false)
     private String manufacturer;
 
     @NotNull
+    @Column(nullable = false)
     private Integer capacity;
 
     @NotBlank
+    @Column(nullable = false, unique = true)
     private String registrationNumber;
 
     @NotNull
+    @Column(nullable = false)
     private Integer manufactureYear;
 
     @NotNull
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private AircraftStatus status;
 
-    @OneToMany(mappedBy = "aircraft", fetch = FetchType.LAZY)
+    @Builder.Default
+    @OneToMany(mappedBy = "aircraft", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Flight> flights = new ArrayList<>();
 }

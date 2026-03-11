@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.svja.itc.aeromanager.modules.flight.presentation.FlightController"
+            prefWidth="900" prefHeight="650">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <FontIcon iconLiteral="fas-route" iconSize="18"/>
+            <Label text="Flight Management"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="16">
+            <VBox spacing="12" prefWidth="300">
+                <Label text="New Flight"/>
+                <Separator/>
+
+                <Label text="Flight Number"/>
+                <TextField fx:id="tfFlightNumber" promptText="e.g. IB3456"/>
+
+                <Label text="Departure Time"/>
+                <TextField fx:id="tfDeparture" promptText="yyyy-MM-dd HH:mm"/>
+
+                <Label text="Arrival Time"/>
+                <TextField fx:id="tfArrival" promptText="yyyy-MM-dd HH:mm"/>
+
+                <Label text="Status"/>
+                <ComboBox fx:id="cbStatus" prefWidth="280"/>
+
+                <Label text="Aircraft"/>
+                <ComboBox fx:id="cbAircraft" prefWidth="280"/>
+
+                <Label text="Origin Airport"/>
+                <ComboBox fx:id="cbOrigin" prefWidth="280"/>
+
+                <Label text="Destination Airport"/>
+                <ComboBox fx:id="cbDestination" prefWidth="280"/>
+
+                <HBox spacing="10">
+                    <Button text="Save" onAction="#handleSave" prefWidth="90" prefHeight="36">
+                        <graphic><FontIcon iconLiteral="fas-save" iconSize="14"/></graphic>
+                    </Button>
+                    <Button text="Update" onAction="#handleUpdate" prefWidth="90" prefHeight="36">
+                        <graphic><FontIcon iconLiteral="fas-edit" iconSize="14"/></graphic>
+                    </Button>
+                    <Button text="Clear" onAction="#handleClear" prefWidth="80" prefHeight="36">
+                        <graphic><FontIcon iconLiteral="fas-times" iconSize="14"/></graphic>
+                    </Button>
+                </HBox>
+
+                <Label fx:id="lblMessage" text="" wrapText="true"/>
+            </VBox>
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Scheduled Flights"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Delete Selected" onAction="#handleDelete" prefHeight="32">
+                        <graphic><FontIcon iconLiteral="fas-trash" iconSize="13"/></graphic>
+                    </Button>
+                </HBox>
+
+                <TableView fx:id="flightTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="45"/>
+                        <TableColumn fx:id="colNumber" text="Flight" prefWidth="80"/>
+                        <TableColumn fx:id="colDeparture" text="Departure" prefWidth="130"/>
+                        <TableColumn fx:id="colArrival" text="Arrival" prefWidth="130"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="90"/>
+                        <TableColumn fx:id="colAircraft" text="Aircraft" prefWidth="90"/>
+                        <TableColumn fx:id="colOrigin" text="Origin" prefWidth="70"/>
+                        <TableColumn fx:id="colDestination" text="Destination" prefWidth="90"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

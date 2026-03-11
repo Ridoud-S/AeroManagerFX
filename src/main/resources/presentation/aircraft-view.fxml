@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.svja.itc.aeromanager.modules.aircraft.presentation.AircraftController"
+            prefWidth="800" prefHeight="600">
+
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <FontIcon iconLiteral="fas-plane" iconSize="18"/>
+            <Label text="Aircraft Management"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="16">
+            <!-- FORM PANEL -->
+            <VBox spacing="12" prefWidth="280">
+                <Label text="New Aircraft"/>
+                <Separator/>
+
+                <Label text="Model"/>
+                <TextField fx:id="tfModel" promptText="e.g. A320"/>
+
+                <Label text="Manufacturer"/>
+                <TextField fx:id="tfManufacturer" promptText="e.g. Airbus"/>
+
+                <Label text="Capacity"/>
+                <TextField fx:id="tfCapacity" promptText="e.g. 180"/>
+
+                <Label text="Registration Number"/>
+                <TextField fx:id="tfRegistration" promptText="e.g. EC-LVL"/>
+
+                <Label text="Manufacture Year"/>
+                <TextField fx:id="tfYear" promptText="e.g. 2015"/>
+
+                <Label text="Status"/>
+                <ComboBox fx:id="cbStatus" prefWidth="260"/>
+
+                <HBox spacing="10">
+                    <Button fx:id="btnSave" text="Save" onAction="#handleSave" prefWidth="90" prefHeight="36">
+                        <graphic><FontIcon iconLiteral="fas-save" iconSize="14"/></graphic>
+                    </Button>
+                    <Button text="Update" onAction="#handleUpdate" prefWidth="90" prefHeight="36">
+                        <graphic><FontIcon iconLiteral="fas-edit" iconSize="14"/></graphic>
+                    </Button>
+                    <Button fx:id="btnClear" text="Clear" onAction="#handleClear" prefWidth="80" prefHeight="36">
+                        <graphic><FontIcon iconLiteral="fas-times" iconSize="14"/></graphic>
+                    </Button>
+                </HBox>
+
+                <Label fx:id="lblMessage" text="" wrapText="true"/>
+            </VBox>
+
+            <!-- TABLE PANEL -->
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Aircraft Fleet"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Delete Selected" onAction="#handleDelete" prefHeight="32">
+                        <graphic><FontIcon iconLiteral="fas-trash" iconSize="13"/></graphic>
+                    </Button>
+                </HBox>
+
+                <TableView fx:id="aircraftTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colModel" text="Model" prefWidth="100"/>
+                        <TableColumn fx:id="colManufacturer" text="Manufacturer" prefWidth="110"/>
+                        <TableColumn fx:id="colCapacity" text="Capacity" prefWidth="80"/>
+                        <TableColumn fx:id="colRegistration" text="Registration" prefWidth="110"/>
+                        <TableColumn fx:id="colYear" text="Year" prefWidth="70"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                    </columns>
+                </TableView>
+
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

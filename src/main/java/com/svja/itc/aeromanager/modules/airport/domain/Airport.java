@@ -7,13 +7,12 @@ import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
-
 @Entity
-@Table
-@Getter
-@Setter
+@Table(name = "airport")
+@Getter @Setter
 @NoArgsConstructor @AllArgsConstructor
 @Builder
+@Access(AccessType.FIELD)
 public class Airport {
 
     @Id
@@ -21,25 +20,30 @@ public class Airport {
     private Long id;
 
     @NotBlank
+    @Column(nullable = false)
     private String name;
 
     @NotBlank
+    @Column(nullable = false)
     private String city;
 
     @NotBlank
+    @Column(nullable = false)
     private String country;
 
     @NotBlank
-    @Column(length = 3)
+    @Column(nullable = false, unique = true, length = 3)
     private String iataCode;
 
     @NotBlank
-    @Column(length = 4)
+    @Column(nullable = false, unique = true, length = 4)
     private String icaoCode;
 
-    @OneToMany(mappedBy = "originAirport", fetch = FetchType.LAZY)
+    @Builder.Default
+    @OneToMany(mappedBy = "originAirport", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Flight> departingFlights = new ArrayList<>();
 
-    @OneToMany(mappedBy = "destinationAirport", fetch = FetchType.LAZY)
+    @Builder.Default
+    @OneToMany(mappedBy = "destinationAirport", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Flight> arrivingFlights = new ArrayList<>();
 }
